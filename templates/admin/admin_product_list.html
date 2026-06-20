@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}All Products — Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="fw-bold mb-0">All Products</h2>
+    <p class="text-muted mb-0 small">{{ products|length }} product{{ products|length|pluralize }} across all distributors</p>
+  </div>
+  <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">Product</th>
+            <th>Distributor</th>
+            <th>Price</th>
+            <th>GST</th>
+            <th>Price + GST</th>
+            <th>Status</th>
+            <th class="pe-4">Added</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in products %}
+          <tr {% if not product.is_active %}class="opacity-50"{% endif %}>
+            <td class="ps-4">
+              <div class="fw-semibold">{{ product.name }}</div>
+              {% if product.description %}<div class="small text-muted">{{ product.description|truncatechars:50 }}</div>{% endif %}
+            </td>
+            <td>
+              <div>{{ product.distributor.business_name }}</div>
+              <div class="small text-muted">{{ product.distributor.city }}, {{ product.distributor.state }}</div>
+            </td>
+            <td>₹{{ product.price }}</td>
+            <td><span class="badge bg-secondary">{{ product.gst_percent }}%</span></td>
+            <td class="fw-semibold text-primary">₹{{ product.price_with_gst|floatformat:2 }}</td>
+            <td>
+              {% if product.is_active %}
+                <span class="badge bg-success">Active</span>
+              {% else %}
+                <span class="badge bg-secondary">Inactive</span>
+              {% endif %}
+            </td>
+            <td class="small text-muted pe-4">{{ product.created_at|date:"d M Y" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" class="text-center py-5 text-muted">
+              <i class="bi bi-box-seam fs-2 d-block mb-2"></i>No products yet.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

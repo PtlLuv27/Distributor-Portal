@@ -1,0 +1,5 @@
+Django>=4.2,<5.0
+Pillow>=10.0
+python-decouple>=3.8
+twilio>=8.0
+django-debug-toolbar>=4.0

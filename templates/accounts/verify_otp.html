@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify OTP — Distributor Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-sm-9 col-md-6 col-lg-5">
+
+    <div class="text-center mb-4">
+      <div class="icon-circle mx-auto mb-3 bg-info-subtle">
+        <i class="bi bi-phone fs-2 text-info"></i>
+      </div>
+      <h2 class="fw-bold">Enter OTP</h2>
+      <p class="text-muted">A 6-digit code was sent to your email / mobile.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-medium text-center w-100">6-Digit OTP</label>
+            {{ form.otp }}
+            {% if form.otp.errors %}<div class="text-danger small mt-1 text-center">{{ form.otp.errors.0 }}</div>{% endif %}
+          </div>
+
+          <!-- Countdown timer -->
+          <div class="text-center mb-4">
+            <small class="text-muted">
+              Expires in <span id="countdown" class="fw-semibold text-danger">10:00</span>
+            </small>
+          </div>
+
+          <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-info btn-lg fw-semibold text-white">
+              <i class="bi bi-check2-circle me-2"></i>Verify OTP
+            </button>
+          </div>
+          <div class="text-center">
+            <a href="/forgot-password/" class="small text-decoration-none">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Request new OTP
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+  let secs = 10 * 60;
+  const el = document.getElementById('countdown');
+  const t = setInterval(() => {
+    secs--;
+    if (secs <= 0) { clearInterval(t); el.textContent = 'Expired'; el.classList.replace('text-danger','text-secondary'); return; }
+    const m = String(Math.floor(secs / 60)).padStart(2,'0');
+    const s = String(secs % 60).padStart(2,'0');
+    el.textContent = `${m}:${s}`;
+  }, 1000);
+})();
+</script>
+{% endblock %}

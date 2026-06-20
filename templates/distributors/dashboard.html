@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — Distributor Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="fw-bold mb-0">Welcome, {{ request.user.full_name }}</h2>
+    <p class="text-muted mb-0">Distributor Dashboard</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{% url 'product_list' %}" class="btn btn-primary btn-sm">
+      <i class="bi bi-box-seam me-1"></i>Products
+    </a>
+    <a href="{% url 'distributor_requests' %}" class="btn btn-warning btn-sm">
+      <i class="bi bi-inbox me-1"></i>Requests
+      {% if stats.pending_requests > 0 %}
+        <span class="badge bg-warning text-dark ms-1">{{ stats.pending_requests }}</span>
+      {% endif %}
+    </a>
+    <a href="{% url 'profile_edit' %}" class="btn btn-primary btn-sm">
+      <i class="bi bi-pencil-square me-1"></i>Edit Profile
+    </a>
+  </div>
+</div>
+
+<!-- Status Banner -->
+{% if profile.is_approved %}
+  <div class="alert alert-success d-flex align-items-center gap-2 mb-4">
+    <i class="bi bi-patch-check-fill fs-5"></i>
+    <div><strong>Account Approved</strong> — Your products are visible on the homepage.</div>
+  </div>
+{% else %}
+  <div class="alert alert-warning d-flex align-items-center gap-2 mb-4">
+    <i class="bi bi-hourglass-split fs-5"></i>
+    <div><strong>Pending Approval</strong> — Your products will be visible once approved.</div>
+  </div>
+{% endif %}
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3 h-100">
+      <div class="fs-3 fw-bold text-primary">{{ stats.total_products }}</div>
+      <div class="small text-muted">Active Products</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3 h-100">
+      <div class="fs-3 fw-bold text-secondary">{{ stats.total_requests }}</div>
+      <div class="small text-muted">Total Requests</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3 h-100">
+      <div class="fs-3 fw-bold text-warning">{{ stats.pending_requests }}</div>
+      <div class="small text-muted">Pending</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center p-3 h-100">
+      <div class="fs-3 fw-bold text-success">{{ stats.accepted_requests }}</div>
+      <div class="small text-muted">Accepted</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Profile Summary -->
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body text-center p-4">
+        {% if profile.profile_photo %}
+          <img src="{{ profile.profile_photo.url }}" alt="Profile" class="profile-photo-lg mb-3">
+        {% else %}
+          <div class="profile-placeholder-lg mx-auto mb-3">
+            <i class="bi bi-person-fill fs-1 text-secondary"></i>
+          </div>
+        {% endif %}
+        <h5 class="fw-bold mb-1">{{ request.user.full_name }}</h5>
+        <p class="text-muted small mb-0">{{ request.user.email }}</p>
+        <p class="text-muted small">{{ request.user.phone }}</p>
+        <span class="badge bg-primary">{{ profile.get_business_type_display }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business Info -->
+  <div class="col-md-8">
+    <div class="row g-3">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h6 class="text-uppercase text-muted small fw-semibold mb-3">
+              <i class="bi bi-briefcase me-1"></i>Business Information
+            </h6>
+            <div class="row g-2">
+              <div class="col-sm-6"><div class="info-label">Business Name</div><div class="info-value">{{ profile.business_name }}</div></div>
+              <div class="col-sm-6"><div class="info-label">Business Type</div><div class="info-value">{{ profile.get_business_type_display }}</div></div>
+              <div class="col-sm-6"><div class="info-label">GST Number</div><div class="info-value">{{ profile.gst_number|default:"Not provided" }}</div></div>
+              <div class="col-sm-6"><div class="info-label">Registered On</div><div class="info-value">{{ profile.registration_date|date:"d M Y" }}</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h6 class="text-uppercase text-muted small fw-semibold mb-3">
+              <i class="bi bi-geo-alt me-1"></i>Address
+            </h6>
+            <p class="mb-1">{{ profile.address_line1 }}</p>
+            <p class="mb-0">{{ profile.city }}, {{ profile.state }} — {{ profile.pin_code }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4 d-flex gap-2 flex-wrap">
+            <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-box-seam me-1"></i>Manage Products
+            </a>
+            <a href="{% url 'distributor_requests' %}" class="btn btn-outline-warning btn-sm">
+              <i class="bi bi-inbox me-1"></i>View Requests
+            </a>
+            <a href="{% url 'forgot_password' %}" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-key me-1"></i>Change Password
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

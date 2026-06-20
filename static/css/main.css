@@ -1,0 +1,103 @@
+/* ─── CSS Variables ──────────────────────────────────────── */
+:root {
+  --brand-primary:   linear-gradient(90deg, #0061FF, #60EFFF);
+  --brand-success:   linear-gradient(90deg, #099773, #43B692);
+  --bg-page:         linear-gradient(to right, #48b1bf, #06beb6);
+  --card-radius:     0.75rem;
+  --shadow-card:     0 2px 12px rgba(0,0,0,.08);
+  --font-body:       'Inter', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: #1e293b;
+}
+
+.card {
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* ─── Product card hover ─────────────────────────────────── */
+.product-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.12);
+}
+
+/* ─── Form states ────────────────────────────────────────── */
+.form-control.is-valid, .form-select.is-valid {
+  border-color: var(--brand-success);
+  box-shadow: 0 0 0 0.2rem rgba(14,159,110,.15);
+}
+.form-control.is-invalid, .form-select.is-invalid {
+  border-color: #e02424;
+  box-shadow: 0 0 0 0.2rem rgba(224,36,36,.15);
+}
+
+/* ─── Section labels ─────────────────────────────────────── */
+.section-label {
+  letter-spacing: .06em;
+  font-size: .7rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: .5rem;
+}
+
+/* ─── Profile photo ──────────────────────────────────────── */
+.photo-preview-circle {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 2px dashed #cbd5e1;
+  flex-shrink: 0; overflow: hidden;
+}
+.profile-photo-lg {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e2e8f0;
+}
+.profile-placeholder-lg {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid #e2e8f0;
+}
+
+/* ─── Icon circles ───────────────────────────────────────── */
+.icon-circle {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ─── Info label/value ───────────────────────────────────── */
+.info-label {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.info-value { font-weight: 500; color: #1e293b; }
+
+/* ─── OTP input ──────────────────────────────────────────── */
+input[autocomplete="one-time-code"] {
+  font-size: 2rem;
+  letter-spacing: .5em;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ─── Navbar ─────────────────────────────────────────────── */
+.navbar-brand { font-size: 1.1rem; letter-spacing: -.01em; }
+
+/* ─── Strength meter ─────────────────────────────────────── */
+.strength-weak   { background: #e02424; }
+.strength-fair   { background: #e3a008; }
+.strength-good   { background: #0e9f6e; }
+.strength-strong { background: #046c4e; }

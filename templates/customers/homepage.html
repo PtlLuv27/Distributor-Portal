@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Products — Distributor Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div>
+    <h2 class="fw-bold mb-0">Product Catalogue</h2>
+    <p class="text-muted mb-0 small">{{ products|length }} product{{ products|length|pluralize }} available</p>
+  </div>
+  {% if not user.is_authenticated %}
+  <div class="d-flex gap-2">
+    <a href="{% url 'customer_register' %}" class="btn btn-primary btn-sm">
+      <i class="bi bi-person-plus me-1"></i>Register to Order
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Filters -->
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body p-3">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <input type="text" name="q" value="{{ query }}" class="form-control"
+               placeholder="Search products...">
+      </div>
+      <div class="col-md-4">
+        <select name="distributor" class="form-select">
+          <option value="">All Distributors</option>
+          {% for d in distributors %}
+            <option value="{{ d.id }}" {% if selected_dist == d.id|stringformat:"s" %}selected{% endif %}>
+              {{ d.business_name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="bi bi-search"></i> Filter
+        </button>
+      </div>
+      {% if query or selected_dist %}
+      <div class="col-md-1">
+        <a href="{% url 'homepage' %}" class="btn btn-outline-secondary w-100">
+          <i class="bi bi-x"></i>
+        </a>
+      </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+
+<!-- Product Grid -->
+{% if products %}
+<div class="row g-4">
+  {% for product in products %}
+  <div class="col-sm-6 col-lg-4">
+    <div class="card border-0 shadow-sm h-100 product-card">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h6 class="fw-bold mb-0">{{ product.name }}</h6>
+          <span class="badge bg-primary-subtle text-primary">GST {{ product.gst_percent }}%</span>
+        </div>
+        {% if product.description %}
+          <p class="text-muted small mb-3">{{ product.description }}</p>
+        {% endif %}
+        <div class="mb-3">
+          <div class="fs-5 fw-bold text-primary">₹{{ product.price_with_gst|floatformat:2 }}</div>
+          <div class="small text-muted">Base: ₹{{ product.price }} + {{ product.gst_percent }}% GST</div>
+        </div>
+        <div class="border-top pt-3 mt-auto">
+          <div class="small text-muted mb-2">
+            <i class="bi bi-building me-1"></i>{{ product.distributor.business_name }}
+          </div>
+          <div class="small text-muted mb-3">
+            <i class="bi bi-geo-alt me-1"></i>{{ product.distributor.city }}, {{ product.distributor.state }}
+          </div>
+          {% if user.is_authenticated and user.role == 'CUSTOMER' %}
+            <a href="{% url 'request_product' product.id %}" class="btn btn-primary btn-sm w-100">
+              <i class="bi bi-cart-plus me-1"></i>Request to Buy
+            </a>
+          {% elif not user.is_authenticated %}
+            <a href="{% url 'customer_login' %}" class="btn btn-outline-primary btn-sm w-100">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Login to Request
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+  <i class="bi bi-box-seam fs-1 text-muted d-block mb-3"></i>
+  <h5 class="text-muted">No products found</h5>
+  <p class="text-muted small">Try adjusting your filters or check back later.</p>
+</div>
+{% endif %}
+{% endblock %}

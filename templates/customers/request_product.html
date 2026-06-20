@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Request {{ product.name }} — Distributor Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <a href="{% url 'homepage' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <h2 class="fw-bold mb-0">Request to Buy</h2>
+    </div>
+
+    <!-- Product Summary -->
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-1">{{ product.name }}</h5>
+        {% if product.description %}
+          <p class="text-muted small mb-2">{{ product.description }}</p>
+        {% endif %}
+        <div class="d-flex gap-4 mt-3">
+          <div>
+            <div class="info-label">Base Price</div>
+            <div class="info-value">₹{{ product.price }}</div>
+          </div>
+          <div>
+            <div class="info-label">GST</div>
+            <div class="info-value">{{ product.gst_percent }}%</div>
+          </div>
+          <div>
+            <div class="info-label">Price with GST</div>
+            <div class="info-value fw-bold text-primary">₹{{ product.price_with_gst|floatformat:2 }}</div>
+          </div>
+        </div>
+        <hr class="my-3">
+        <div class="small text-muted">
+          <i class="bi bi-building me-1"></i>{{ product.distributor.business_name }} —
+          {{ product.distributor.city }}, {{ product.distributor.state }}
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-medium">Quantity <span class="text-danger">*</span></label>
+            {{ form.quantity }}
+            {% if form.quantity.errors %}<div class="text-danger small mt-1">{{ form.quantity.errors.0 }}</div>{% endif %}
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-medium">Note to Distributor <span class="text-muted small">(optional)</span></label>
+            {{ form.customer_note }}
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg fw-semibold">
+              <i class="bi bi-send me-2"></i>Submit Request
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

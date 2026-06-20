@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register — Distributor Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-xl-7">
+
+    <div class="text-center mb-4">
+      <div class="avatar-icon mx-auto mb-3">
+        <i class="bi bi-person-plus-fill fs-2 text-primary"></i>
+      </div>
+      <h2 class="fw-bold">Create your account</h2>
+      <p class="text-muted">Already registered? <a href="/distributor/login/">Sign in here</a></p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4 p-md-5">
+
+        <form id="registrationForm" method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+
+          <!-- PERSONAL INFORMATION -->
+          <h6 class="section-label text-uppercase text-muted mb-3 mt-1">
+            <i class="bi bi-person me-1"></i>Personal Information
+          </h6>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-medium" for="full_name">Full Name <span class="text-danger">*</span></label>
+              {{ form.full_name }}
+              <div class="invalid-feedback">Please enter your full name.</div>
+              {% if form.full_name.errors %}<div class="text-danger small mt-1">{{ form.full_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-medium" for="phone">Mobile Number <span class="text-danger">*</span></label>
+              {{ form.phone }}
+              <div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div>
+              {% if form.phone.errors %}<div class="text-danger small mt-1">{{ form.phone.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-medium" for="email">Email Address <span class="text-danger">*</span></label>
+              {{ form.email }}
+              <div class="invalid-feedback">Enter a valid email address.</div>
+              {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-medium" for="password">Password <span class="text-danger">*</span></label>
+              {{ form.password }}
+              <div class="invalid-feedback">Min 8 chars, 1 uppercase letter, 1 number.</div>
+              {% if form.password.errors %}<div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>{% endif %}
+              <!-- Strength meter -->
+              <div id="strengthMeter" class="mt-2" style="display:none;">
+                <div class="progress" style="height:4px;">
+                  <div id="strengthBar" class="progress-bar" style="width:0%;"></div>
+                </div>
+                <small id="strengthLabel" class="text-muted mt-1 d-block"></small>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-medium" for="confirm_password">Confirm Password <span class="text-danger">*</span></label>
+              {{ form.confirm_password }}
+              <div class="invalid-feedback">Passwords do not match.</div>
+              {% if form.confirm_password.errors %}<div class="text-danger small mt-1">{{ form.confirm_password.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <!-- BUSINESS INFORMATION -->
+          <h6 class="section-label text-uppercase text-muted mb-3">
+            <i class="bi bi-briefcase me-1"></i>Business Information
+          </h6>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-8">
+              <label class="form-label fw-medium" for="business_name">Business Name <span class="text-danger">*</span></label>
+              {{ form.business_name }}
+              <div class="invalid-feedback">Please enter your business name.</div>
+              {% if form.business_name.errors %}<div class="text-danger small mt-1">{{ form.business_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium" for="business_type">Business Type <span class="text-danger">*</span></label>
+              {{ form.business_type }}
+              {% if form.business_type.errors %}<div class="text-danger small mt-1">{{ form.business_type.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-medium" for="gst_number">GST Number <span class="text-muted small">(optional)</span></label>
+              {{ form.gst_number }}
+              <div class="invalid-feedback">Invalid GST number format.</div>
+              {% if form.gst_number.errors %}<div class="text-danger small mt-1">{{ form.gst_number.errors.0 }}</div>{% endif %}
+              <div class="form-text">Format: 22AAAAA0000A1Z5</div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <!-- ADDRESS -->
+          <h6 class="section-label text-uppercase text-muted mb-3">
+            <i class="bi bi-geo-alt me-1"></i>Address
+          </h6>
+
+          <div class="row g-3 mb-4">
+            <div class="col-12">
+              <label class="form-label fw-medium" for="address_line1">Address Line 1 <span class="text-danger">*</span></label>
+              {{ form.address_line1 }}
+              <div class="invalid-feedback">Please enter your address.</div>
+              {% if form.address_line1.errors %}<div class="text-danger small mt-1">{{ form.address_line1.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-medium" for="city">City <span class="text-danger">*</span></label>
+              {{ form.city }}
+              <div class="invalid-feedback">Please enter your city.</div>
+              {% if form.city.errors %}<div class="text-danger small mt-1">{{ form.city.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-5">
+              <label class="form-label fw-medium" for="state">State <span class="text-danger">*</span></label>
+              {{ form.state }}
+              {% if form.state.errors %}<div class="text-danger small mt-1">{{ form.state.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-medium" for="pin_code">PIN Code <span class="text-danger">*</span></label>
+              {{ form.pin_code }}
+              <div class="invalid-feedback">Enter 6-digit PIN.</div>
+              {% if form.pin_code.errors %}<div class="text-danger small mt-1">{{ form.pin_code.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <!-- PROFILE PHOTO -->
+          <h6 class="section-label text-uppercase text-muted mb-3">
+            <i class="bi bi-image me-1"></i>Profile Photo <span class="text-muted small">(optional)</span>
+          </h6>
+          <div class="mb-4">
+            <div class="d-flex align-items-start gap-3">
+              <div id="photoPreviewWrap" class="photo-preview-circle bg-light d-flex align-items-center justify-content-center">
+                <i class="bi bi-person text-secondary fs-3"></i>
+              </div>
+              <div class="flex-grow-1">
+                {{ form.profile_photo }}
+                <div class="invalid-feedback">Only JPG/PNG, max 2 MB.</div>
+                {% if form.profile_photo.errors %}<div class="text-danger small mt-1">{{ form.profile_photo.errors.0 }}</div>{% endif %}
+                <div class="form-text">JPG or PNG only — max 2 MB.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg fw-semibold">
+              <i class="bi bi-person-check me-2"></i>Create Account
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/form_validation.js' %}"></script>
+<script src="{% static 'js/password_strength.js' %}"></script>
+{% endblock %}
